@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#181715">
+    <title>CrashAnvil</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/dashboard-data.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="CrashAnvil overview">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span class="brand-name">CrashAnvil</span>
+        </a>
+        <nav id="sidebar-nav" class="sidebar-nav" aria-label="Main navigation">
+          <button type="button" class="nav-item active" data-view="overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/></svg><span>Overview</span>
+          </button>
+          <button type="button" class="nav-item" data-view="live-runner">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9l3 3-3 3m5 0h3"/></svg><span>Live Runner</span>
+          </button>
+          <button type="button" class="nav-item" data-view="crash-reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><span>Crash Reports</span>
+          </button>
+          <button type="button" class="nav-item" data-view="agent-skill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-9-4 10"/></svg><span>Agent Skill</span>
+          </button>
+          <button type="button" class="nav-item" data-view="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 2-2 2-2-1.2-.2-.1a7.8 7.8 0 0 1-2 .8l-.5 2.4h-2.8l-.5-2.4a7.8 7.8 0 0 1-2-.8l-.2.1-2 1.2-2-2 1.2-2 .1-.1a7.8 7.8 0 0 1-.8-2L3 12.5V9.7l2.4-.5a7.8 7.8 0 0 1 .8-2l-.1-.2-1.2-2 2-2 2 1.2.2.1a7.8 7.8 0 0 1 2-.8L12.4 1h2.8l.5 2.4a7.8 7.8 0 0 1 2 .8l.2-.1 2-1.2 2 2-1.2 2-.1.2a7.8 7.8 0 0 1 .8 2l2.4.5v2.8l-2.4.5a7.8 7.8 0 0 1-.8 2Z" transform="translate(-1 1) scale(.92)"/></svg><span>Settings</span>
+          </button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="engine-ready"><span class="status-dot"></span><span><strong id="engine-state">Engine Offline</strong><small>Local engine</small></span></div>
+        <footer class="sidebar-footer">CRASHANVIL <span>LOCAL · v1</span></footer>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div><p class="eyebrow">DETERMINISTIC CHAOS RUNNER</p><h1 id="page-title">Overview</h1></div>
+          <div class="topbar-right"><span class="local-badge"><span class="status-dot"></span> LOOPBACK ONLY</span><span id="run-id-label" class="run-id-label">NO ACTIVE RUN</span></div>
+        </header>
+
+        <form id="run-config" class="workspace-form">
+          <section id="overview-view" class="view-section active-view" data-section="overview" aria-label="Overview">
+            <div class="dashboard-grid top-grid">
+              <article class="card target-card">
+                <header class="card-header"><div><p class="eyebrow">TARGET &amp; ENGINE STATUS</p><h2>Run target</h2></div><span id="connection-state" class="connection-state"><span class="status-dot"></span><span>Connecting…</span></span></header>
+                <div class="target-kpis" aria-label="Run metrics">
+                  <div class="metric metric-status"><span>Status</span><strong id="run-status" class="status-idle">IDLE</strong><small id="status-detail">Ready</small></div>
+                  <div class="metric metric-latency"><span>Latency</span><strong id="latency-value">— <small>ms</small></strong><small id="latency-detail">Evaluate probe</small></div>
+                  <div class="metric metric-console"><span>Console errors</span><strong id="console-errors-value">0</strong><small>Current run</small></div>
+                  <div class="metric metric-crashes"><span>CRASHED runs</span><strong id="crashes-value">0</strong><small>Saved history</small></div>
+                </div>
+                <div class="target-run-row">
+                  <div class="target-field"><label class="field-label" for="target-mode">Mode</label><select id="target-mode" name="target_mode" data-lock-while-running><option value="web">Web URL</option><option value="electron">Electron CDP</option></select></div>
+                  <div class="target-field target-address"><label class="field-label" for="target-url">Target address</label><div class="target-input-row"><input id="target-url" name="target" type="url" value="http://localhost:5173" spellcheck="false" required data-lock-while-running><button id="launch-demo-target" class="button button-secondary" type="button">Launch Demo Target</button></div><small id="target-hint">Web · localhost:5173</small></div>
+                  <div class="target-actions"><label class="field-label" for="action-count">Actions</label><input id="action-count" name="action_count" type="number" min="50" max="5000" step="1" value="50" required data-lock-while-running><button id="start-run" class="button button-primary" type="submit" disabled>Start Run</button><button id="stop-run" class="button button-stop" type="button" disabled>Stop</button></div>
+                </div>
+                <p id="run-id-detail" class="visually-hidden" aria-live="polite"></p>
+              </article>
+
+              <article class="card info-card">
+                <header class="card-header"><div><p class="eyebrow">CONFIGURATION SNAPSHOT</p><h2>Target Info</h2></div><span class="info-mark" aria-hidden="true">i</span></header>
+                <dl class="info-list">
+                  <div><dt>Address</dt><dd id="target-info-address" title="Not configured">Not configured</dd></div>
+                  <div><dt>Browser</dt><dd id="target-info-browser">Chromium (Playwright)</dd></div>
+                  <div><dt>Seed</dt><dd id="target-info-seed">0</dd></div>
+                  <div><dt>Configured viewport</dt><dd id="target-info-resolution">1280 × 800</dd></div>
+                </dl>
+              </article>
+
+              <article class="card quick-card">
+                <header class="card-header"><div><p class="eyebrow">RUN CONFIGURATION</p><h2>Quick Chaos Run</h2></div><span class="card-index">01</span></header>
+                <label class="field-label" for="quick-preset">Action preset</label>
+                <select id="quick-preset" data-lock-while-running><option value="balanced">Balanced</option><option value="interaction">Interaction</option><option value="network">Network resilience</option><option value="layout">Layout stress</option></select>
+                <div class="quick-run-bottom"><span><strong id="quick-action-count">50</strong><small> actions</small></span><span id="quick-progress-label">Ready</span></div>
+                <div class="progress-track"><span id="quick-progress"></span></div>
+              </article>
+
+              <article class="card stability-card">
+                <header class="card-header"><div><p class="eyebrow">COMPLETED RUNS</p><h2>Stability Score</h2></div><span class="card-index">02</span></header>
+                <div class="stability-summary"><strong id="stability-value">—</strong><span>passed / (passed + crashed)</span></div>
+                <div class="progress-track stability-track"><span id="stability-progress"></span></div>
+                <small id="stability-detail" class="muted-copy">No completed runs in latest history.</small>
+              </article>
+            </div>
+
+            <div class="dashboard-grid lower-grid">
+              <article class="card history-chart-card">
+                <header class="card-header"><div><p class="eyebrow">LATEST RUNS</p><h2>Run History</h2></div><button id="refresh-history" class="button button-secondary" type="button">Refresh</button></header>
+                <div id="history-chart" class="history-chart" role="img" aria-label="Run history chart"><p class="empty-copy">No runs recorded yet.</p></div>
+              </article>
+              <article class="card crashes-card">
+                <header class="card-header"><div><p class="eyebrow">FAILED RUNS</p><h2>Recent Crashes</h2></div><span id="recent-crash-count" class="subtle-label">0</span></header>
+                <div id="recent-crashes" class="recent-crashes"><p class="empty-copy">No crashed runs recorded.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="live-runner-view" class="view-section" data-section="live-runner" aria-label="Live Runner" hidden>
+            <article class="card live-card">
+              <header class="card-header"><div><p class="eyebrow">LIVE STREAM</p><h2>Run Activity</h2></div><label class="filter-toggle" for="error-only"><input id="error-only" type="checkbox"> Errors only</label></header>
+              <div class="live-metrics"><div><span>Progress</span><strong id="progress-value">0 <small>/ 0</small></strong></div><div><span>Errors</span><strong id="errors-value">0</strong></div><div><span>Events</span><strong id="feed-count">0 EVENTS</strong></div></div>
+              <div id="activity-feed" class="activity-feed" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Run activity"><div class="empty-state" id="activity-empty"><p>Events appear here when a run starts.</p></div></div>
+            </article>
+          </section>
+
+          <section id="crash-reports-view" class="view-section" data-section="crash-reports" aria-label="Crash Reports" hidden>
+            <div class="dashboard-grid crash-view-grid">
+              <article class="card crash-list-card"><header class="card-header"><div><p class="eyebrow">LOCAL ARCHIVE</p><h2>Crash Reports</h2></div><button class="button button-secondary" type="button" data-view="overview">Overview</button></header><div id="crash-report-list" class="crash-report-list"><p class="empty-copy">No crashed runs recorded.</p></div></article>
+              <article class="card inspector-card">
+                <header class="card-header"><div><p class="eyebrow">FAILURE INSPECTOR</p><h2>Reproduction</h2></div><span id="inspector-state" class="subtle-label">NO FAILURE</span></header>
+                <div class="inspector-content"><div class="screenshot-frame"><img id="inspector-screenshot" alt="Screenshot captured at failure" hidden><div id="screenshot-placeholder" class="screenshot-placeholder"><p>No screenshot available</p></div></div><div class="findings-heading"><h3>Last 25 actions</h3></div><ol id="crash-actions" class="crash-actions"><li class="empty-row">No action history yet.</li></ol><div class="inspector-actions"><button id="report-download" class="button button-secondary" type="button" disabled>Export JSON</button><button id="rerun-seed" class="button button-secondary" type="button" disabled>Re-run seed</button></div></div>
+              </article>
+            </div>
+            <section class="card archive-card"><header class="card-header"><div><p class="eyebrow">LOCAL ARCHIVE</p><h2>All Runs</h2></div></header><div class="history-table-wrap"><table><thead><tr><th>RUN / TARGET</th><th>SEED</th><th>STATUS</th><th>PROGRESS</th><th>ERRORS</th><th>REPORT</th></tr></thead><tbody id="history-body"><tr class="empty-row"><td colspan="6">No runs recorded yet.</td></tr></tbody></table></div></section>
+          </section>
+
+          <section id="agent-skill-view" class="view-section" data-section="agent-skill" aria-label="Agent Skill" hidden>
+            <article class="card documentation-card"><p class="eyebrow">OPENCODE INTEGRATION</p><h2>CrashAnvil Agent Skill</h2><p>Install the repository skill from <code>skill/crashanvil/SKILL.md</code> in your OpenCode skill directory. The skill documents authorized target testing, CLI runs, replay, and report fields.</p><pre><code>python crashanvil_cli.py --help</code></pre><p>Only run tests against systems you own or are authorized to test. Keep Electron CDP endpoints on loopback.</p></article>
+          </section>
+
+          <section id="settings-view" class="view-section" data-section="settings" aria-label="Settings" hidden>
+            <article class="card settings-card">
+              <header class="card-header"><div><p class="eyebrow">RUN PARAMETERS</p><h2>Settings</h2></div></header>
+              <div class="settings-grid">
+                <div><label class="field-label" for="delay-ms">Action delay (ms)</label><input id="delay-ms" name="delay_ms" type="number" min="5" max="200" step="1" value="20" required data-lock-while-running></div>
+                <div><label class="field-label" for="seed">Seed</label><div class="seed-row"><input id="seed" name="seed" type="number" step="1" value="0" required data-lock-while-running><button class="icon-button" id="random-seed" type="button" title="Generate random seed" aria-label="Generate random seed" data-lock-while-running>↻</button><button class="icon-button" id="copy-seed" type="button" title="Copy seed" aria-label="Copy seed" data-lock-while-running>Copy</button></div></div>
+                <div class="settings-wide"><h3>Action weights</h3><p class="field-hint">Set a weight to 0 to disable an action.</p><div class="weights-grid"><label for="weight-click">Click<input id="weight-click" name="weight-click" type="number" min="0" max="100" value="1" data-weight="click" data-lock-while-running></label><label for="weight-double_click">Double click<input id="weight-double_click" name="weight-double_click" type="number" min="0" max="100" value="1" data-weight="double_click" data-lock-while-running></label><label for="weight-drag">Drag<input id="weight-drag" name="weight-drag" type="number" min="0" max="100" value="1" data-weight="drag" data-lock-while-running></label><label for="weight-keyboard">Keyboard<input id="weight-keyboard" name="weight-keyboard" type="number" min="0" max="100" value="1" data-weight="keyboard" data-lock-while-running></label><label for="weight-form_input">Form input<input id="weight-form_input" name="weight-form_input" type="number" min="0" max="100" value="1" data-weight="form_input" data-lock-while-running></label><label for="weight-resize">Resize<input id="weight-resize" name="weight-resize" type="number" min="0" max="100" value="1" data-weight="resize" data-lock-while-running></label><label for="weight-offline">Offline<input id="weight-offline" name="weight-offline" type="number" min="0" max="100" value="1" data-weight="offline" data-lock-while-running></label></div></div>
+                <div class="settings-wide"><label class="field-label" for="exclude-selectors">Excluded CSS selectors</label><textarea id="exclude-selectors" name="exclude_selectors" rows="4" placeholder=".no-fuzz&#10;#account-menu" spellcheck="false" data-lock-while-running></textarea><label class="toggle-row" for="continue-on-error"><span><strong>Continue on error</strong><small>Continue after recoverable errors</small></span><input id="continue-on-error" name="continue_on_error" type="checkbox" data-lock-while-running></label></div>
+              </div>
+            </article>
+          </section>
+        </form>
+        <div id="toast-region" class="toast-region" aria-live="assertive"></div>
+      </main>
+    </div>
+  </body>
+</html>

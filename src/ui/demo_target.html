@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CrashAnvil Demo Target</title>
+    <style>
+      :root { color-scheme: light; font-family: "Segoe UI", sans-serif; background: #f3f4f6; color: #20232a; }
+      body { width: min(760px, calc(100% - 32px)); margin: 36px auto; }
+      main { border: 1px solid #d7dce2; border-radius: 12px; background: white; padding: 24px; box-shadow: 0 10px 30px #20232a12; }
+      h1 { margin-top: 0; }
+      .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      button, input { min-height: 42px; border: 1px solid #c8cdd4; border-radius: 7px; background: #fff; padding: 9px 12px; font: inherit; }
+      button { cursor: pointer; }
+      button:hover { background: #f4f6f8; }
+      #broken-output { min-height: 54px; margin-top: 16px; border-radius: 7px; background: #f7f8fa; padding: 12px; }
+      @media (max-width: 520px) { .demo-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>LOCAL TEST PAGE · INTENTIONAL BUGS</p>
+      <h1>CrashAnvil Demo Target</h1>
+      <p>This local page contains deliberate, repeatable JavaScript and console errors for testing CrashAnvil.</p>
+      <div class="demo-grid">
+        <button id="crash-now" type="button">Trigger uncaught exception</button>
+        <button id="console-error" type="button">Trigger console error</button>
+        <button id="broken-counter" type="button">Broken counter: <span id="counter">0</span></button>
+        <input id="demo-input" type="text" placeholder="Type here to test form input">
+        <button type="button" onclick="console.error('Demo target console error')">Console error button</button>
+        <button type="button" onclick="document.querySelector('#broken-output').innerHTML = '<img src=/missing-demo-image.png>'">Load missing image</button>
+      </div>
+      <div id="broken-output" role="status">Use the buttons above or let CrashAnvil interact with this page.</div>
+    </main>
+    <script>
+      let counter = 0;
+      document.querySelector('#crash-now').addEventListener('click', () => {
+        throw new Error('CrashAnvil demo: intentional uncaught interaction failure');
+      });
+      document.querySelector('#console-error').addEventListener('click', () => {
+        console.error('CrashAnvil demo: intentional console failure');
+      });
+      document.querySelector('#broken-counter').addEventListener('click', () => {
+        counter += 1;
+        document.querySelector('#counter').textContent = counter > 3 ? missingDemoCounter.toString() : counter;
+      });
+      setTimeout(() => {
+        throw new Error('CrashAnvil demo: intentional startup page failure');
+      }, 0);
+      setInterval(() => console.error('CrashAnvil demo: repeatable scheduled console failure'), 5000);
+    </script>
+  </body>
+</html>
