@@ -21,7 +21,14 @@ ENV/
 build/
 dist/
 _internal/
+/_internal.new/
+/_internal.previous/
 CrashAnvil.exe
+CrashAnvil.exe.new
+CrashAnvil.exe.previous
+CrashAnvil.publish
+CrashAnvil.publish.new
+CrashAnvil.publish.verify
 *.spec
 *.sqlite3
 *.sqlite3-shm

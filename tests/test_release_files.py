@@ -308,6 +308,13 @@ def test_gitignore_excludes_generated_artifacts_and_keeps_fixture_sources():
         "webview/Default/Preferences",
         "build/CrashAnvil/main.py",
         "CrashAnvil.spec",
+        "_internal.new/Python/python312.dll",
+        "_internal.previous/Python/python312.dll",
+        "CrashAnvil.exe.new",
+        "CrashAnvil.exe.previous",
+        "CrashAnvil.publish",
+        "CrashAnvil.publish.new",
+        "CrashAnvil.publish.verify",
     ]
     for path in ignored:
         result = subprocess.run(
